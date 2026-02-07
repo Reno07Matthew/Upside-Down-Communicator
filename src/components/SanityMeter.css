@@ -1,0 +1,64 @@
+.sanity-meter {
+    padding: 10px;
+    border: 1px solid var(--text-dim);
+    background: var(--bg-tertiary);
+}
+
+.sanity-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.sanity-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--text-dim);
+}
+
+.sanity-status {
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.sanity-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sanity-bar {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.sanity-percent {
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    min-width: 50px;
+    text-align: right;
+}
+
+/* Color states */
+.sanity-meter.stable .sanity-status,
+.sanity-meter.stable .sanity-bar,
+.sanity-meter.stable .sanity-percent {
+    color: var(--text-primary);
+}
+
+.sanity-meter.unstable .sanity-status,
+.sanity-meter.unstable .sanity-bar,
+.sanity-meter.unstable .sanity-percent {
+    color: var(--warning);
+    text-shadow: 0 0 5px rgba(255, 170, 0, 0.5);
+}
+
+.sanity-meter.critical .sanity-status,
+.sanity-meter.critical .sanity-bar,
+.sanity-meter.critical .sanity-percent {
+    color: var(--error);
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+}

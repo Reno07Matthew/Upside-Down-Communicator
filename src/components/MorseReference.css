@@ -1,0 +1,44 @@
+.morse-reference {
+    border: 2px solid var(--text-dim);
+    background: var(--bg-secondary);
+}
+
+.morse-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    padding: 10px;
+}
+
+.morse-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 8px;
+    border: 1px solid var(--border-dim);
+    background: var(--bg-tertiary);
+    font-family: 'VT323', monospace;
+    font-size: 14px;
+}
+
+.morse-letter {
+    color: var(--text-primary);
+    font-weight: bold;
+}
+
+.morse-code {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .morse-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .morse-reference {
+        display: none;
+    }
+}

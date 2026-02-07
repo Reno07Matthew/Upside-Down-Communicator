@@ -1,0 +1,200 @@
+.possessed-mode {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-primary);
+    z-index: 2000;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Static noise overlay */
+.static-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.15;
+    pointer-events: none;
+    animation: static-flicker 0.1s steps(2) infinite;
+}
+
+@keyframes static-flicker {
+    0% {
+        opacity: 0.1;
+    }
+
+    50% {
+        opacity: 0.2;
+    }
+
+    100% {
+        opacity: 0.15;
+    }
+}
+
+/* Scanline glitch */
+.scanline-glitch {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(255, 0, 0, 0.5);
+    animation: scanline-move 0.2s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scanline-move {
+    0% {
+        top: -10px;
+    }
+
+    100% {
+        top: 100%;
+    }
+}
+
+/* VHS tracking */
+.vhs-tracking {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(0deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 0, 0, 0.03) 2px,
+            rgba(255, 0, 0, 0.03) 4px);
+    pointer-events: none;
+    animation: vhs-shift 0.5s steps(3) infinite;
+}
+
+@keyframes vhs-shift {
+    0% {
+        transform: translateX(0);
+    }
+
+    33% {
+        transform: translateX(-2px);
+    }
+
+    66% {
+        transform: translateX(2px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Glitch blocks */
+.glitch-block {
+    position: absolute;
+    opacity: 0.7;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+/* Main content */
+.possessed-content {
+    text-align: center;
+    z-index: 10;
+    padding: 40px;
+}
+
+.possessed-header {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 16px;
+    color: var(--error);
+    margin-bottom: 30px;
+}
+
+.possessed-title {
+    font-family: 'VT323', monospace;
+    font-size: 48px;
+    color: var(--error);
+    text-shadow:
+        0 0 10px var(--error),
+        0 0 20px var(--error),
+        0 0 40px var(--error);
+    margin-bottom: 40px;
+    letter-spacing: 5px;
+}
+
+.possessed-countdown {
+    font-family: 'VT323', monospace;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.countdown-label {
+    color: var(--text-dim);
+    margin-right: 15px;
+}
+
+.countdown-value {
+    color: var(--error);
+    font-size: 48px;
+    text-shadow: 0 0 20px var(--error);
+}
+
+.possessed-warning {
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    color: var(--text-dim);
+    line-height: 1.8;
+}
+
+/* Creepy message flash */
+.creepy-message {
+    position: absolute;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 24px;
+    color: var(--error);
+    text-shadow:
+        0 0 10px var(--error),
+        0 0 30px var(--error);
+    white-space: nowrap;
+    animation: creepy-flash 0.2s steps(2) infinite;
+    z-index: 100;
+}
+
+@keyframes creepy-flash {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+@media (max-width: 600px) {
+    .possessed-title {
+        font-size: 28px;
+    }
+
+    .possessed-header {
+        font-size: 10px;
+    }
+
+    .countdown-value {
+        font-size: 36px;
+    }
+
+    .creepy-message {
+        font-size: 16px;
+    }
+}

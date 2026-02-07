@@ -1,0 +1,67 @@
+.light-bulb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 20px;
+}
+
+.bulb-body {
+    width: 80px;
+    height: 100px;
+    background: var(--bg-tertiary);
+    border: 3px solid var(--text-dim);
+    border-radius: 50% 50% 45% 45%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: none;
+}
+
+.bulb-filament {
+    width: 20px;
+    height: 30px;
+    border: 2px solid var(--text-dim);
+    border-radius: 2px;
+}
+
+/* Lit state */
+.light-bulb.lit .bulb-body {
+    background: radial-gradient(circle,
+            #ffffff 0%,
+            var(--text-primary) 40%,
+            var(--text-secondary) 70%,
+            var(--text-dim) 100%);
+    border-color: var(--text-primary);
+    box-shadow:
+        0 0 30px var(--glow-strong),
+        0 0 60px var(--glow),
+        0 0 100px var(--glow);
+}
+
+.light-bulb.lit .bulb-filament {
+    background: #ffffff;
+    border-color: #ffffff;
+    box-shadow: 0 0 20px #ffffff;
+}
+
+.bulb-base {
+    width: 40px;
+    height: 25px;
+    background: var(--text-dim);
+    border: 2px solid var(--text-secondary);
+    border-radius: 0 0 5px 5px;
+}
+
+.bulb-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    margin-top: 10px;
+    color: var(--text-dim);
+}
+
+.light-bulb.lit .bulb-label {
+    color: var(--text-primary);
+    text-shadow: 0 0 10px var(--glow-strong);
+}

@@ -1,0 +1,73 @@
+.boot-sequence {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100%;
+    padding: 20px;
+    background: var(--bg-primary);
+}
+
+.boot-container {
+    max-width: 700px;
+    width: 100%;
+}
+
+.boot-logo {
+    font-family: 'VT323', monospace;
+    font-size: 12px;
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--text-primary);
+    white-space: pre;
+}
+
+.boot-lines {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.boot-line {
+    min-height: 1.5em;
+    color: var(--text-primary);
+}
+
+.boot-prompt {
+    margin-top: 30px;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.boot-prompt .cursor {
+    margin-left: 5px;
+    width: 12px;
+    height: 20px;
+}
+
+@media (max-width: 600px) {
+    .boot-logo {
+        font-size: 8px;
+    }
+
+    .boot-lines {
+        font-size: 14px;
+    }
+
+    .boot-prompt {
+        font-size: 16px;
+    }
+}
