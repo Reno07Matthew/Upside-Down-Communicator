@@ -35,19 +35,4 @@ The **Upside Down Communicator** is a resilient, unconventional transmission sys
 
 ---
 
-## ⌨️ Operator Shortcuts
-- **[F1] Help**: View operation manual
-- **[F2] Settings**: Toggle audio systems
-- **[F3] Clear**: Wipe current buffer and terminal history
-
----
-
-## 📦 Installation & Setup
-1. Clone the repository
-2. Install dependencies: `npm install`
-3. Launch terminal: `npm run dev`
-4. Access via local proxy: `http://localhost:5173`
-
----
-
 > *"The message must get through. Friends don't lie."*
